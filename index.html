@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samira Travel — Umroh & Haji</title>
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #f7f9fc;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    position: relative;
+    text-align: center;
+    color: white;
+  }
+
+  header img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    filter: brightness(65%);
+  }
+
+  header h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8rem;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 8px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+  }
+
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card h3 {
+    margin: 15px;
+    color: #2c3e50;
+  }
+
+  .card p {
+    margin: 0 15px 15px;
+    color: #555;
+    font-size: 14px;
+  }
+
+  .btn {
+    display: block;
+    margin: 10px auto 20px;
+    width: 80%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #27ae60;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background: #219150;
+  }
+
+  /* Tombol Keranjang */
+  #cart-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ffd400;
+    color: #333;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+  }
+
+  #cart-count {
+    background: #e74c3c;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    position: absolute;
+    top: -6px;
+    right: -6px;
+  }
+
+  /* Popup keranjang */
+  #cart-popup {
+    display: none;
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 300px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 200;
+    padding: 15px;
+  }
+
+  #cart-popup h3 {
+    margin-top: 0;
+    color: #2c3e50;
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .checkout {
+    display: block;
+    margin: 15px auto 0;
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .checkout:hover {
+    background: #2980b9;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://files.catbox.moe/c1zos9.jpg" alt="Samira Umroh">
+  <h1>🌙 Samira Travel — Umroh & Haji</h1>
+</header>
+
+<button id="cart-btn" onclick="toggleCart()">🛍️ Keranjang <span id="cart-count">0</span></button>
+
+<div id="cart-popup">
+  <h3>Keranjang Anda</h3>
+  <div id="cart-items"></div>
+  <button class="checkout" onclick="checkout()">Checkout</button>
+</div>
+
+<div class="container">
+  <div class="card">
+    <img src="https://files.catbox.moe/i58qc6.jpg" alt="Umroh Reguler">
+    <h3>Paket Umroh Reguler</h3>
+    <p>Perjalanan ibadah nyaman bersama pembimbing berpengalaman & hotel bintang 4.</p>
+    <button class="btn" onclick="addToCart('Paket Umroh Reguler')">Tambah ke Keranjang</button>
+  </div>
+
+  <div class="card">
+    <img src="https://files.catbox.moe/i58qc6.jpg" alt="Umroh VIP">
+    <h3>Paket Umroh VIP</h3>
+    <p>Layanan eksklusif dengan hotel dekat Masjidil Haram & pelayanan premium.</p>
+    <button class="btn" onclick="addToCart('Paket Umroh VIP')">Tambah ke Keranjang</button>
+  </div>
+
+  <div class="card">
+    <img src="https://files.catbox.moe/i58qc6.jpg" alt="Umroh Plus Turki">
+    <h3>Paket Umroh Plus Turki</h3>
+    <p>Kombinasi ibadah umroh & wisata religi ke Turki bersama Samira Travel.</p>
+    <button class="btn" onclick="addToCart('Paket Umroh Plus Turki')">Tambah ke Keranjang</button>
+  </div>
+</div>
+
+<script>
+  let cart = [];
+
+  function addToCart(item) {
+    cart.push(item);
+    updateCart();
+    document.getElementById("cart-popup").style.display = "block";
+  }
+
+  function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+    cartItems.innerHTML = "";
+    cartCount.innerText = cart.length;
+    cart.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `<span>${item}</span><button onclick="removeItem(${index})">❌</button>`;
+      cartItems.appendChild(div);
+    });
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+
+  function toggleCart() {
+    const popup = document.getElementById("cart-popup");
+    popup.style.display = popup.style.display === "block" ? "none" : "block";
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Keranjang masih kosong besti 😅");
+      return;
+    }
+    const pesan = encodeURIComponent(`Halo Samira Travel! Saya ingin menanyakan harga untuk:\n\n${cart.join("\n")}`);
+    window.open(`https://wa.me/6285693758336?text=${pesan}`, "_blank");
+  }
+</script>
+
+</body>
+  </html>
